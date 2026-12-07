@@ -49,20 +49,20 @@ I am a Software & AI Engineer passionate about **bridging physical engineering a
 > `System Identification` · `PyTorch` · `Kalman Filter` · `Model Predictive Control` · `Adjoint Gradients` · `Real Data`
 
 ### 3. 🛠️ [`mlops-purchase-pipeline`](https://github.com/quentin-jean-pro/mlops-purchase-pipeline)
-> **Industrialized MLOps pipeline with Kedro & LightGBM** featuring decoupled Data Catalog layers, Bayesian hyperparameter tuning (Hyperopt TPE with strict schema casting), Repeated K-Fold cross-validation, and automated Pytest test suite.
-> `Kedro` · `LightGBM` · `Hyperopt` · `Pytest` · `Ruff` · `Production ML`
+> **MLOps course project: from notebook to Kedro pipelines** (loading, processing, training) with Hyperopt TPE tuning of LightGBM on stratified cross-validation of the training set, Pytest, Ruff, CI and Docker. A test-set leakage in the tuning was found and fixed on review.
+> `Kedro` · `LightGBM` · `Hyperopt` · `Pytest` · `Docker`
 
 ### 4. 🥗 [`multiagent-nutrition-nlp`](https://github.com/quentin-jean-pro/multiagent-nutrition-nlp)
-> **Distributed Multi-Agent System (MAS) in LangGraph** coupling local Llama 3 with fuzzy entity resolution (`RapidFuzz`) and deterministic mathematical execution tools. Eliminates arithmetic hallucinations (**100% calculation accuracy** and strict allergen validation).
+> **12-node LangGraph multi-agent coach on a local Llama 3**: a planner calls only the needed experts, calories come from dataset tools (with `RapidFuzz` food matching) instead of LLM arithmetic, and two critic nodes send plans back for correction. 5 automated end-to-end scenarios.
 > `LangGraph` · `Llama 3` · `RapidFuzz` · `Multi-Agents` · `Ollama`
 
 ### 5. 🌿 [`crossvit-botanical-vision`](https://github.com/quentin-jean-pro/crossvit-botanical-vision)
-> **Dual-branch Multi-Scale Vision Transformer (CrossViT)** with specimen cropping and custom IoU-regularized attention loss in PyTorch, eliminating spurious archival tag correlations on digitized museum herbarium sheets (**+4.2% Top-1 accuracy**).
-> `PyTorch` · `CrossViT` · `Vision Transformers` · `Attention Rollout` · `GPU CUDA`
+> **CrossViT implementation** (dual-branch multi-scale Vision Transformer) with Attention Rollout and an IoU-regularised loss that pushes attention onto plant tissue rather than stamps and labels on digitised herbarium sheets. Implementation and tests only; no training results published.
+> `PyTorch` · `CrossViT` · `Vision Transformers` · `Attention Rollout`
 
 ### 6. 🌧️ [`weather-prediction-app`](https://github.com/quentin-jean-pro/weather-prediction-app)
-> **End-to-End interactive ML web application** predicting Australian next-day rainfall across 140,000+ observations with strict chronological train/test splitting, trigonometric cyclic wind encoding, TreeSHAP explainability, and real-time Streamlit serving (< 50ms).
-> `Streamlit` · `Scikit-Learn` · `XGBoost` · `SHAP` · `Data Science`
+> **Next-day rain prediction on 145,460 Australian observations** (49 stations): per-station imputation, circular wind encoding, 5 models compared (XGBoost best, ROC-AUC 0.90, F1 0.64), SHAP explanations and an interactive Streamlit app.
+> `Streamlit` · `Scikit-Learn` · `XGBoost` · `SHAP` · `Keras`
 
 ---
 
