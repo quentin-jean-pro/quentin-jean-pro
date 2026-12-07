@@ -16,7 +16,7 @@ Welcome to my engineering profile. I design and build **cyber-physical AI system
 ## 👨‍💻 About Me
 
 I am a Software & AI Engineer passionate about **bridging physical engineering and intelligent cognitive architectures**. My focus is building robust, production-grade AI systems that solve complex industrial challenges through:
-- **Agentic Architectures & MCP:** Designing distributed, multi-agent systems using the **Model Context Protocol (FastMCP)** and **LangGraph**, strictly compartmentalizing physical actuation and semantic vector memory.
+- **Agentic Architectures & MCP:** Designing distributed, multi-agent systems using the **Model Context Protocol (FastMCP)** and **LangGraph**, where the LLM qualifies intent and a deterministic supervisor keeps control of actuation, with measured, replayable evaluations.
 - **Predictive Control (MPC) & Optimization:** Developing hybrid AI models and metaheuristics (Slime Mould Algorithm, Pareto frontiers) to optimize multi-objective trade-offs between energy consumption and comfort.
 - **MLOps & Industrialization:** Implementing rigorous software engineering standards (Kedro pipelines, Bayesian hyperparameter tuning, strict linting with Ruff, automated Pytest suites).
 
@@ -29,8 +29,8 @@ I am a Software & AI Engineer passionate about **bridging physical engineering a
 
 | Domain | Technologies & Libraries |
 | :--- | :--- |
-| **Agentic AI & LLMs** | Model Context Protocol (MCP / FastMCP), LangGraph, LangChain, SentenceTransformers, Llama 3 (Ollama), Gemini API |
-| **Control & Optimization** | Model Predictive Control (MPC), Multi-Objective Optimization (MOSMA, NSGA-II), Pareto Fronts, SciPy, NumPy |
+| **Agentic AI & LLMs** | Model Context Protocol (MCP / FastMCP), LangGraph, LangChain, Gemini API, OpenAI-compatible APIs, Llama 3 (Ollama), LLM evaluation (record/replay) |
+| **Control & Estimation** | Model Predictive Control (MPC), System Identification, Extended Kalman Filter, Adjoint Gradients, Multi-Objective Optimization, PyTorch, SciPy |
 | **MLOps & Engineering** | Kedro, LightGBM, Hyperopt (TPE), Pytest, Ruff, Pre-commit, Docker, Git |
 | **Deep Learning & Vision** | PyTorch, Torchvision, Vision Transformers (CrossViT), GPU CUDA, Transfer Learning |
 | **Databases & Telemetry** | DuckDB (Vector cosine search), InfluxDB (Time-series telemetry), PostgreSQL, SQL |
@@ -41,12 +41,12 @@ I am a Software & AI Engineer passionate about **bridging physical engineering a
 ## 🌟 Featured Repositories
 
 ### 1. 🖥️ [`agentic-datacenter-mcp`](https://github.com/quentin-jean-pro/agentic-datacenter-mcp)
-> **Dual-Server FastMCP architecture** decoupling GPU/Compute telemetry & power capping (Port 8001) from multi-tenant SLA vector memory (Port 8002) coordinated by **LangGraph**. Features dynamic throttling, carbon-aware job scheduling, and strict JSON contract guarantees.
-> `FastMCP` · `LangGraph` · `DuckDB Vector` · `SentenceTransformers` · `Green AI Compute`
+> **Governed LLM agent for GPU-cluster operations: the LLM proposes, a deterministic supervisor decides.** FastMCP server exposing *read* and *intent* tools only (no actuation), server-side identity, bounded self-expiring intents with RBAC, priority by source and SQLite audit; LangGraph agent with multi-provider LLM client (Gemini, OpenAI-compatible) and per-space embedding memory. **15/15 live scenarios** scored on supervisor state (incl. prompt injections), replayed in CI from recorded cassettes, no API key.
+> `FastMCP` · `LangGraph` · `LLM Governance` · `Gemini` · `DuckDB` · `Evaluation in CI`
 
 ### 2. ⚡ [`mpc-battery-thermal-management`](https://github.com/quentin-jean-pro/mpc-battery-thermal-management)
-> **Physical System Identification & Model Predictive Control (MPC)** for Lithium-Ion EV battery pack fast-charging. Identifies 2-RC Thevenin electro-thermal parameters ($R, C$) under strict physical boundaries on standard HPPC profiles, coupled with a receding-horizon SLSQP controller balancing fast charging against cell degradation ($T < 45^\circ\text{C}$).
-> `Model Predictive Control` · `System Identification` · `Physics-Informed` · `SciPy SLSQP` · `Clean Energy`
+> **Li-ion thermal management on real data (Warwick LG M50 cells with internal thermocouple).** Grey-box electro-thermal model identified on one cell and validated on two unseen ones (identifiability checked via Fisher information); EKF estimating **core temperature to 0.23 °C RMS** from current, voltage and casing temperature only; economic MPC with a hand-written adjoint gradient (~40 ms solve) and a deterministic safety filter. At 38 °C: same charging speed as a well-tuned BMS with **24 % less cooling energy**.
+> `System Identification` · `PyTorch` · `Kalman Filter` · `Model Predictive Control` · `Adjoint Gradients` · `Real Data`
 
 ### 3. 🛠️ [`mlops-purchase-pipeline`](https://github.com/quentin-jean-pro/mlops-purchase-pipeline)
 > **Industrialized MLOps pipeline with Kedro & LightGBM** featuring decoupled Data Catalog layers, Bayesian hyperparameter tuning (Hyperopt TPE with strict schema casting), Repeated K-Fold cross-validation, and automated Pytest test suite.
